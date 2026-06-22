@@ -16,6 +16,10 @@ export class TaskRepository {
     priority: number;
     type: string;
     acceptanceCriteria?: string | null;
+    docPaths?: string[];
+    relatedFiles?: string[];
+    testCases?: string[];
+    testCommands?: string[];
     now: string;
   }) {
     const [row] = await this.db
@@ -28,6 +32,10 @@ export class TaskRepository {
         priority: input.priority,
         type: input.type,
         acceptanceCriteria: input.acceptanceCriteria ?? null,
+        docPaths: stringifyJson(input.docPaths ?? []),
+        relatedFiles: stringifyJson(input.relatedFiles ?? []),
+        testCases: stringifyJson(input.testCases ?? []),
+        testCommands: stringifyJson(input.testCommands ?? []),
         createdAt: input.now,
         updatedAt: input.now
       })
@@ -48,6 +56,10 @@ export class TaskRepository {
       lockedBy: string | null;
       lockedUntil: string | null;
       acceptanceCriteria: string | null;
+      docPaths: string;
+      relatedFiles: string;
+      testCases: string;
+      testCommands: string;
       updatedAt: string;
     }>
   ) {

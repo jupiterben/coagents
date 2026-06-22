@@ -14,6 +14,10 @@ export function applyMigrations(sqlite: { exec: (sql: string) => unknown }): voi
       locked_by TEXT,
       locked_until TEXT,
       acceptance_criteria TEXT,
+      doc_paths TEXT NOT NULL DEFAULT '[]',
+      related_files TEXT NOT NULL DEFAULT '[]',
+      test_cases TEXT NOT NULL DEFAULT '[]',
+      test_commands TEXT NOT NULL DEFAULT '[]',
       created_at TEXT NOT NULL,
       updated_at TEXT NOT NULL
     );
@@ -71,6 +75,21 @@ export function applyMigrations(sqlite: { exec: (sql: string) => unknown }): voi
     CREATE INDEX IF NOT EXISTS idx_app_logs_task_created ON app_logs(task_id, created_at);
     CREATE INDEX IF NOT EXISTS idx_app_logs_agent_created ON app_logs(agent_id, created_at);
   `);
+
+  for (const statement of [
+    "ALTER TABLE tasks ADD COLUMN doc_paths TEXT NOT NULL DEFAULT '[]'",
+    "ALTER TABLE tasks ADD COLUMN related_files TEXT NOT NULL DEFAULT '[]'",
+    "ALTER TABLE tasks ADD COLUMN test_cases TEXT NOT NULL DEFAULT '[]'",
+    "ALTER TABLE tasks ADD COLUMN test_commands TEXT NOT NULL DEFAULT '[]'"
+  ]) {
+    try {
+      sqlite.exec(statement);
+    } catch (error) {
+      if (!(error instanceof Error) || !error.message.includes("duplicate column name")) {
+        throw error;
+      }
+    }
+  }
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

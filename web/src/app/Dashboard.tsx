@@ -19,7 +19,8 @@ export function Dashboard() {
           dashboard.createTask.mutate({
             title: `Manual task ${new Date().toLocaleTimeString()}`,
             description: "Created from the dashboard",
-            priority: 0
+            priority: 0,
+            testCases: ["Open the task detail panel and confirm the task is visible."]
           })
         }
       />

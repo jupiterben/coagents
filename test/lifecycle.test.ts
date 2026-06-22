@@ -32,6 +32,25 @@ describe("task lifecycle", () => {
     expect(status.inProgressCount).toBe(1);
   });
 
+  it("stores task docs, related files, and test guidance", async () => {
+    const test = createTestService();
+    handle = test.handle;
+
+    const task = await test.service.createTask({
+      title: "Implement importer",
+      description: "Add local file import",
+      docPaths: ["docs/02-spec-prd/importer.md"],
+      relatedFiles: ["src/main/importer.ts"],
+      testCases: ["Import an EPUB file and verify it appears in the library."],
+      testCommands: ["npm run lint", "npm run build"]
+    });
+
+    expect(task.docPaths).toEqual(["docs/02-spec-prd/importer.md"]);
+    expect(task.relatedFiles).toEqual(["src/main/importer.ts"]);
+    expect(task.testCases).toEqual(["Import an EPUB file and verify it appears in the library."]);
+    expect(task.testCommands).toEqual(["npm run lint", "npm run build"]);
+  });
+
   it("unlocks dependent tasks only after dependencies are done", async () => {
     const test = createTestService();
     handle = test.handle;

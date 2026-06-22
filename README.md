@@ -32,6 +32,7 @@ pnpm build
 DEV_MANAGER_DB=./data/dev-manager.sqlite
 DEV_MANAGER_HTTP_HOST=127.0.0.1
 DEV_MANAGER_HTTP_PORT=3899
+DEV_MANAGER_START_HTTP=false
 DEV_MANAGER_WEB_DIR=./dist-web
 DEV_MANAGER_LOG_LEVEL=info
 DEV_MANAGER_LOCK_MINUTES=30
@@ -60,3 +61,25 @@ http://127.0.0.1:3899
 Run `pnpm build && pnpm start` to serve the API and dashboard from one process and one port.
 
 For frontend development with Vite HMR, use `pnpm dev:all`; it still proxies `/api/*` to the same backend.
+
+## MCP + Dashboard
+
+The MCP stdio server can also start the HTTP/Web service in the same process:
+
+```json
+{
+  "mcpServers": {
+    "dev-manager": {
+      "command": "node",
+      "args": ["/absolute/path/coagents/dist/index.js"],
+      "env": {
+        "DEV_MANAGER_DB": "/absolute/path/project/.dev-manager/dev-manager.sqlite",
+        "DEV_MANAGER_START_HTTP": "true",
+        "DEV_MANAGER_HTTP_PORT": "3899"
+      }
+    }
+  }
+}
+```
+
+Agents still call MCP tools over stdio. The browser dashboard uses the HTTP service on the same database.

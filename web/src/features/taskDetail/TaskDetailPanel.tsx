@@ -29,6 +29,8 @@ export function TaskDetailPanel({
           <p>{detail.task.description}</p>
           {detail.task.acceptanceCriteria ? <p className="criteria">{detail.task.acceptanceCriteria}</p> : null}
 
+          <TaskMetadata task={detail.task} />
+
           <h3>Events</h3>
           <Timeline events={detail.events.slice(0, 20)} />
 
@@ -50,5 +52,33 @@ export function TaskDetailPanel({
         <EmptyState icon={<GitBranch />} title="Select a task" />
       )}
     </aside>
+  );
+}
+
+function TaskMetadata({ task }: { task: TaskDetail["task"] }) {
+  return (
+    <div className="metadata-groups">
+      <MetadataList title="Docs" items={task.docPaths} empty="No docs linked." />
+      <MetadataList title="Files" items={task.relatedFiles} empty="No related files." />
+      <MetadataList title="Test Cases" items={task.testCases} empty="No test cases defined." />
+      <MetadataList title="Test Commands" items={task.testCommands} empty="No test commands." code />
+    </div>
+  );
+}
+
+function MetadataList({ title, items, empty, code = false }: { title: string; items: string[]; empty: string; code?: boolean }) {
+  return (
+    <section className="metadata-group">
+      <h3>{title}</h3>
+      {items.length === 0 ? (
+        <p className="muted">{empty}</p>
+      ) : (
+        <ul>
+          {items.map((item) => (
+            <li key={item}>{code ? <code>{item}</code> : item}</li>
+          ))}
+        </ul>
+      )}
+    </section>
   );
 }

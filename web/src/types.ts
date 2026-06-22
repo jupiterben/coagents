@@ -19,6 +19,10 @@ export type Task = {
   lockedBy: string | null;
   lockedUntil: string | null;
   acceptanceCriteria: string | null;
+  docPaths: string[];
+  relatedFiles: string[];
+  testCases: string[];
+  testCommands: string[];
   createdAt: string;
   updatedAt: string;
 };

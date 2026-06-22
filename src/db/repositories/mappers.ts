@@ -23,6 +23,10 @@ export function mapTask(row: TaskRow): Task {
     lockedBy: row.lockedBy,
     lockedUntil: row.lockedUntil,
     acceptanceCriteria: row.acceptanceCriteria,
+    docPaths: parseJson<string[]>(row.docPaths, []),
+    relatedFiles: parseJson<string[]>(row.relatedFiles, []),
+    testCases: parseJson<string[]>(row.testCases, []),
+    testCommands: parseJson<string[]>(row.testCommands, []),
     createdAt: row.createdAt,
     updatedAt: row.updatedAt
   };

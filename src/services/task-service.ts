@@ -18,6 +18,10 @@ type CreateTaskInput = {
   priority?: number;
   type?: string;
   acceptanceCriteria?: string | null;
+  docPaths?: string[];
+  relatedFiles?: string[];
+  testCases?: string[];
+  testCommands?: string[];
 };
 
 type ArtifactInput = {
@@ -47,6 +51,10 @@ export class TaskService {
       priority: input.priority ?? 0,
       type: input.type ?? "implementation",
       acceptanceCriteria: input.acceptanceCriteria ?? null,
+      docPaths: input.docPaths ?? [],
+      relatedFiles: input.relatedFiles ?? [],
+      testCases: input.testCases ?? [],
+      testCommands: input.testCommands ?? [],
       now
     });
 
@@ -54,7 +62,13 @@ export class TaskService {
       taskId: task.id,
       eventType: "task.created",
       message: "task created",
-      metadata: { title: task.title },
+      metadata: {
+        title: task.title,
+        docPaths: task.docPaths,
+        relatedFiles: task.relatedFiles,
+        testCases: task.testCases,
+        testCommands: task.testCommands
+      },
       now
     });
 

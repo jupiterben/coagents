@@ -343,7 +343,8 @@ nav a:hover {
 .agent-list,
 .log-list,
 .artifact-list,
-.timeline {
+.timeline,
+.metadata-groups {
   display: grid;
   gap: 10px;
 }
@@ -455,6 +456,23 @@ nav a:hover {
   margin-top: 2px;
   color: #687385;
   font-size: 12px;
+}
+
+.metadata-group h3 {
+  margin-bottom: 8px;
+}
+
+.metadata-group ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 18px;
+}
+
+.metadata-group li {
+  color: #465366;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
 }
 
 .empty-state {

@@ -85,6 +85,10 @@ CREATE TABLE tasks (
   locked_by TEXT,
   locked_until TEXT,
   acceptance_criteria TEXT,
+  doc_paths TEXT NOT NULL DEFAULT '[]',
+  related_files TEXT NOT NULL DEFAULT '[]',
+  test_cases TEXT NOT NULL DEFAULT '[]',
+  test_commands TEXT NOT NULL DEFAULT '[]',
   created_at TEXT NOT NULL,
   updated_at TEXT NOT NULL
 );
@@ -180,7 +184,8 @@ Drizzle schema 要求：
 
 ```text
 create_task
-  input: title, description, priority?, type?, acceptance_criteria?
+  input: title, description, priority?, type?, acceptance_criteria?,
+         doc_paths?, related_files?, test_cases?, test_commands?
   output: task
 
 update_task
@@ -498,6 +503,8 @@ split_task_prompt(task_id)
 
 - 任务标题和描述。
 - 验收标准。
+- 文档路径、相关文件路径。
+- 测试用例和建议测试命令。
 - 依赖任务摘要。
 - 明确要求 subagent 不修改无关文件。
 - 明确要求返回 summary、changed files、tests、risks。

@@ -53,6 +53,10 @@ export function registerHttpRoutes(app: FastifyInstance, service: TaskService): 
       priority?: number;
       type?: string;
       acceptanceCriteria?: string | null;
+      docPaths?: string[];
+      relatedFiles?: string[];
+      testCases?: string[];
+      testCommands?: string[];
     };
   }>("/api/tasks", async (request, reply) => {
     try {
@@ -70,7 +74,11 @@ export function registerHttpRoutes(app: FastifyInstance, service: TaskService): 
         description: request.body.description,
         priority: request.body.priority,
         type: request.body.type,
-        acceptanceCriteria: request.body.acceptanceCriteria
+        acceptanceCriteria: request.body.acceptanceCriteria,
+        docPaths: request.body.docPaths,
+        relatedFiles: request.body.relatedFiles,
+        testCases: request.body.testCases,
+        testCommands: request.body.testCommands
       });
     } catch (error) {
       return handleError(error, reply);

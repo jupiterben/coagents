@@ -13,6 +13,10 @@ export const tasks = sqliteTable(
     lockedBy: text("locked_by"),
     lockedUntil: text("locked_until"),
     acceptanceCriteria: text("acceptance_criteria"),
+    docPaths: text("doc_paths").notNull().default("[]"),
+    relatedFiles: text("related_files").notNull().default("[]"),
+    testCases: text("test_cases").notNull().default("[]"),
+    testCommands: text("test_commands").notNull().default("[]"),
     createdAt: text("created_at").notNull(),
     updatedAt: text("updated_at").notNull()
   },

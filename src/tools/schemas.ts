@@ -16,7 +16,11 @@ export const createTaskSchema = {
   description: z.string().min(1),
   priority: z.number().int().optional(),
   type: z.string().optional(),
-  acceptanceCriteria: z.string().nullable().optional()
+  acceptanceCriteria: z.string().nullable().optional(),
+  docPaths: z.array(z.string().min(1)).optional(),
+  relatedFiles: z.array(z.string().min(1)).optional(),
+  testCases: z.array(z.string().min(1)).optional(),
+  testCommands: z.array(z.string().min(1)).optional()
 };
 
 export const listTasksSchema = {

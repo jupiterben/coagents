@@ -24,7 +24,15 @@ export const api = {
   graph: () => request<TaskGraph>("/api/task-graph"),
   agents: () => request<Agent[]>("/api/agents"),
   logs: () => request<AppLog[]>("/api/logs?limit=100"),
-  createTask: (input: { title: string; description: string; priority: number }) =>
+  createTask: (input: {
+    title: string;
+    description: string;
+    priority: number;
+    docPaths?: string[];
+    relatedFiles?: string[];
+    testCases?: string[];
+    testCommands?: string[];
+  }) =>
     request<Task>("/api/tasks", {
       method: "POST",
       body: JSON.stringify(input)
